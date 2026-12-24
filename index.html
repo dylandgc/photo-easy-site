@@ -2,220 +2,83 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사진 쉽게 보기</title>
-<meta name="claude:search" content="안드로이드 사진첩 앱 '사진 쉽게 보기'의 소개 페이지. 황동 다이얼을 돌려 앱 화면 네 가지를 둘러보고 Google Play에서 앱을 받는다. 가죽과 황동 색의 앱 홍보 사이트, 랜딩 페이지.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="휴대폰에 쌓인 수천 장의 사진, 다이얼을 돌리거나 말로 찾으세요. 큰 글씨 화면도 있어 부모님 휴대폰에 깔아 드리기 좋습니다. Google Play에서 무료로 받을 수 있습니다.">
-<meta name="theme-color" content="#1E120A">
+<meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="안드로이드 사진첩 앱 '사진 쉽게 보기'의 소개 페이지. 다이얼을 돌려 필름을 감고, 육각 벌집으로 모인 장소 사진을 만져 본 뒤 Google Play에서 앱을 받는다. 흰 카메라 모양의 앱 홍보 사이트, 랜딩 페이지.">
 <link rel="canonical" href="https://dylandgc.github.io/photo-easy-site/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dylandgc.github.io/photo-easy-site/">
-<meta property="og:title" content="사진 쉽게 보기 — 다이얼을 돌려 그때로">
+<meta property="og:title" content="사진 쉽게 보기: 다이얼을 돌려 그때로">
 <meta property="og:description" content="수천 장 사진, 다이얼을 돌리거나 말로 찾으세요. Google Play에서 무료로 받을 수 있습니다.">
 <meta property="og:image" content="https://dylandgc.github.io/photo-easy-site/images/og.jpg">
 <link rel="icon" href="images/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- 2026-12-13 정식 출시판. 베타 신청·테스터 안내를 빼고 Google Play 받기로 바꿈.
-     예전에 공유한 #beta, #download 주소는 '받기' 구획으로 이어짐. 방문 분석·광고·쿠키 없음. -->
-<style>
-:root{
-  color-scheme:light;
-  --night:#1E120A; --leather:#3A2414; --paper:#FFFBF4; --ink:#2A1B10; --sub:#5C4634; --line:#E2D2B8;
-  --brass:#D9A85B; --brass-hi:#F3D79C; --on-dark:#F6E9D3; --on-dark-2:#DFCDAF;
-  --display:'Gowun Batang','Noto Serif KR',serif;
-  --body:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.75 var(--body);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,42px)}
-p,ul,ol,dl,dd{margin:0;padding:0}
-a{color:inherit}
-:focus-visible{outline:3px solid #E8892B;outline-offset:3px;border-radius:8px}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:max(20px,4vw)}
-.band{padding-block:clamp(60px,8vw,104px)}
-.leather{background:radial-gradient(ellipse at 60% 35%,rgba(0,0,0,.05),rgba(0,0,0,.6)),url(images/leather.jpg) center/cover,var(--leather);color:var(--on-dark)}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 26px;border:0;border-radius:14px;font:700 17px/1.3 var(--body);text-decoration:none;cursor:pointer}
-.btn.brass{background:linear-gradient(#F3D79C,#D9A85B 60%,#BF8C3F);color:var(--ink);box-shadow:0 3px 0 #7A4F14}
-.btn.brass:hover{background:linear-gradient(#F8E2B2,#E2B56C 60%,#C8964A)}
-.btn.dark{background:var(--night);color:var(--brass-hi)}
-.btn.dark:hover{background:var(--leather)}
-.btn.edge{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.edge:hover{background:rgba(42,27,16,.1)}
-
-/* 위 막대 */
-.top{position:sticky;top:0;z-index:10;background:var(--night);color:var(--on-dark);border-bottom:1px solid #4A331F}
-.top .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 20px/1 var(--display);white-space:nowrap}
-.logo img{width:36px;height:36px;border-radius:9px}
-.top nav{display:flex;gap:24px;font-size:15px}
-.top nav a{text-decoration:none;padding:10px 0;color:var(--on-dark-2)}
-.top nav a:hover{color:var(--brass-hi)}
-.top .btn{min-height:44px;padding:6px 18px;font-size:15px;border-radius:11px;white-space:nowrap}
-
-/* 첫 화면 */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px)}
-.hero h1{font-size:clamp(32px,4.3vw,52px);line-height:1.2;letter-spacing:-.01em}
-.hero .lead{margin:20px 0 30px;font-size:19px;color:var(--on-dark-2);max-width:26em}
-.fine{margin-top:18px;font-size:15px;color:var(--on-dark-2)}
-.set{max-width:500px;width:100%;margin-inline:auto}
-.screen{width:min(62%,270px);aspect-ratio:420/760;margin:0 auto -34px;border-radius:30px 30px 0 0;overflow:hidden;background:#120B05;box-shadow:0 0 0 7px #120B05,0 0 0 9px #A77C3E;position:relative}
-.screen img{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transition:opacity .35s}
-.screen img.on{opacity:1}
-/* 라디오 앞판: 다이얼이 가리키는 이름의 화면이 위에 뜸 */
-.panel{position:relative;background:linear-gradient(#F0D190,#CF9D50);color:var(--ink);border-radius:24px;padding:16px 18px 18px;box-shadow:inset 0 1px 0 #FFF0C8,0 4px 0 #7A4F14,0 24px 40px rgba(0,0,0,.5)}
-.say{text-align:center;font-size:16px;font-weight:500;line-height:1.5;min-height:3em;display:grid;place-items:center}
-.tune{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
-.tune>div{display:grid;gap:10px}
-.tune button{min-height:48px;padding:4px 6px;border:0;border-radius:12px;background:none;color:var(--ink);font:700 16px/1.25 var(--body);cursor:pointer}
-.tune button:hover{background:rgba(42,27,16,.1)}
-.tune button[aria-pressed=true]{background:var(--night);color:var(--brass-hi)}
-.knob{width:132px;height:132px;border-radius:50%;background:repeating-conic-gradient(#1A0F08 0 3deg,#4A331F 3deg 6deg);padding:11px;cursor:grab;touch-action:none;box-shadow:0 8px 14px rgba(42,27,16,.45)}
-.knob:active{cursor:grabbing}
-.knob:focus-visible{border-radius:50%}
-.cap{height:100%;border-radius:50%;background:conic-gradient(from 20deg,#FBE9BE,#C6924A,#F3D79C,#B07C35,#FBE9BE,#C6924A,#F3D79C,#B07C35,#FBE9BE);box-shadow:inset 0 0 0 2px #8A5E22}
-.mark{width:100%;height:100%;transition:transform .35s cubic-bezier(.3,1.3,.6,1);position:relative}
-.mark::after{content:"";position:absolute;left:50%;top:9px;width:8px;height:32px;margin-left:-4px;border-radius:4px;background:var(--night)}
-.note{margin-top:20px;font-size:14px;text-align:center;color:var(--on-dark-2)}
-
-/* 찾는 법 */
-.find{background:var(--paper)}
-.find .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
-.find dl{margin-top:28px;border-top:2px solid var(--ink)}
-.find dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.find dt{font:700 21px/1.45 var(--display)}
-.find dd{color:var(--sub)}
-.frame{border-radius:28px;overflow:hidden;box-shadow:0 0 0 7px #120B05,0 0 0 9px #C8954A}
-.find figure{margin:0 auto;width:min(100%,290px)}
-.find figcaption{margin-top:22px;font-size:14px;color:var(--sub);text-align:center}
-
-/* 만든 이야기 */
-.why .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:36px}
-.why h3{font-size:25px;color:var(--brass-hi);margin-bottom:14px}
-.why p+p{margin-top:12px}
-.why .cols p{color:var(--on-dark)}
-.why .big{margin-top:48px;font:700 clamp(22px,3vw,32px)/1.5 var(--display);text-wrap:balance}
-
-/* 받기 */
-.get{background:var(--brass);overflow:hidden}
-.get .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,6vw,84px);align-items:end}
-.get figure{margin:0 auto;width:min(100%,300px);align-self:end;margin-bottom:calc(-1*clamp(60px,8vw,104px))}
-.get .frame{border-radius:28px 28px 0 0;box-shadow:0 0 0 7px #120B05;aspect-ratio:420/740}
-.get ol{list-style:none;margin:26px 0 30px;border-top:2px solid var(--ink);counter-reset:s}
-.get li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:14px 0;border-bottom:1px solid #A87A35}
-.get li::before{content:counter(s);font:700 24px/1.2 var(--display)}
-.get .row{display:flex;flex-wrap:wrap;gap:12px}
-.get .fine,.get .done{color:var(--ink)}
-.done{margin-top:12px;font-size:15px;font-weight:700;min-height:1.75em}
-
-/* 약속 */
-.safe{background:var(--paper)}
-.safe .intro{margin-top:12px;color:var(--sub)}
-.safe .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-top:36px}
-.safe h3{font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.safe ul{list-style:none;font-size:16px;line-height:1.65;color:var(--sub)}
-.safe li{padding:12px 0;border-bottom:1px solid var(--line)}
-.safe .more{margin-top:26px;font-weight:700}
-
-/* 아래 */
-.foot .wrap{display:flex;flex-wrap:wrap;gap:28px 60px;justify-content:space-between;align-items:center;padding-block:48px}
-.foot p{font-size:15px;color:var(--on-dark-2)}
-.foot .logo{margin-bottom:12px}
-
-@media (max-width:860px){
-  .top nav{display:none}
-  .hero .wrap,.find .wrap,.get .wrap{grid-template-columns:minmax(0,1fr)}
-  .why .cols,.safe .cols{grid-template-columns:minmax(0,1fr)}
-  .screen{aspect-ratio:420/640}
-  .get figure{order:2;width:240px}.get .frame{aspect-ratio:420/560}
-}
-@media (max-width:520px){
-  body{font-size:16px}
-  .logo{font-size:18px}
-  .hero .lead{font-size:17px}
-  .hero .btn,.get .btn{width:100%}
-  .find dl div{grid-template-columns:minmax(0,1fr)}
-  .panel{padding-inline:10px}
-  .tune{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);gap:6px}
-  .tune button{font-size:15px}
-  .knob{width:112px;height:112px}
-  .mark::after{height:27px}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mark,.screen img{transition:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<!-- 흰 카메라 화면판. 예전에 공유한 #beta, #download 주소는 '받기' 구획으로 이어짐. 방문 분석·광고·쿠키 없음. -->
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="images/icon.png" alt="" width="36" height="36">사진 쉽게 보기</a>
-    <nav aria-label="이 페이지 안 메뉴">
-      <a href="#app">찾는 법</a>
-      <a href="#why">만든 이야기</a>
-      <a href="#start">깔아 드리기</a>
-      <a href="#promise">사진은 폰 안에</a>
-    </nav>
-    <a class="btn brass" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">앱 받기</a>
+    <a class="name" href="#top"><svg class="logo" viewBox="0 -70 159 140" aria-hidden="true"><g transform="translate(37.5 0)"><path d="M30 0A30 30 0 1 0 20 22.4"/><path class="hand" d="M-22 0H37.5"/></g><path transform="translate(121.5 0)" d="M30 0A30 30 0 1 0-30 0A30 30 0 1 0 30 0M-30-37.5V66"/></svg>사진 쉽게 보기</a>
+    <nav aria-label="이 페이지 안 메뉴"><a href="#app">찾는 법</a><a href="#why">만든 이야기</a><a href="#start">깔아 드리기</a><a href="#promise">사진은 폰 안에</a></nav>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">앱 받기</a>
   </div>
 </header>
 
 <main id="top">
-
-<section class="hero leather">
+<section class="hero">
   <div class="wrap">
+    <h1>수천 장의 사진,<br>다이얼 하나로 그때로.</h1>
     <div>
-      <h1>수천 장의 사진,<br>다이얼 하나로 그때로.</h1>
-      <p class="lead">그때 그 사진을 빨리 찾고, 다시 보고, 나누면서 함께 웃도록. 돌리면 한 달씩, 말하면 찾아 줍니다.</p>
-      <a class="btn brass" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Google Play에서 받기</a>
-      <p class="fine">무료 · 광고 없음 · 회원가입 없음<br>안드로이드 10 이상에서 쓸 수 있고, 아이폰용은 아직 없습니다.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
+      <p class="fine">무료, 광고 없음, 회원가입 없음. 안드로이드 10 이상에서 쓸 수 있고, 아이폰용은 아직 없습니다.</p>
     </div>
-    <div class="set">
-      <div class="screen" id="screen">
-        <img class="on" src="images/screens/dial.jpg" alt="다이얼 첫 화면. 6월 사진이 필름처럼 넘어간다" width="420" height="909">
-        <img src="images/screens/voice.jpg" alt="말로 찾기 화면. 마이크가 ‘작년 여름 제주 바다’를 듣고 있다" width="420" height="909">
-        <img src="images/screens/found.jpg" alt="찾은 사진 화면. 사진이 세 칸씩 모여 있다" width="420" height="909">
-        <img src="images/screens/bigtext.jpg" alt="크게 보기 화면. 큰 버튼과 연도별 사진" width="420" height="909">
-      </div>
-      <div class="panel">
-        <p class="say" id="say" aria-live="polite">다이얼을 돌리면 한 달씩, 사진이 필름처럼 넘어갑니다.</p>
-        <div class="tune">
-          <div><button type="button" data-i="1" aria-pressed="false">말로 찾기</button><button type="button" data-i="0" aria-pressed="true">다이얼</button></div>
-          <div class="knob" id="knob" role="slider" tabindex="0" aria-label="앱 화면 고르기" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="다이얼"><div class="cap"><div class="mark" id="mark" style="transform:rotate(-112deg)"></div></div></div>
-          <div><button type="button" data-i="2" aria-pressed="false">찾은 사진</button><button type="button" data-i="3" aria-pressed="false">크게 보기</button></div>
-        </div>
-      </div>
-      <p class="note">다이얼을 돌려 앱 화면을 둘러보세요. 화면 속 사진은 예시입니다.</p>
+  </div>
+  <div class="film"><canvas id="film" role="img" aria-label="달마다 한 장씩 사진이 이어진 필름"></canvas></div>
+  <p class="now" id="month"><b>2025년 10월</b><span>다이얼을 돌려 보세요</span></p>
+  <div class="deck" id="monthDial"></div>
+</section>
+
+<section class="band white place" id="app">
+  <div class="wrap">
+    <div class="cam">
+      <div class="hive"><canvas id="hive" role="img" aria-label="장소별 사진이 육각형으로 맞물린 화면"></canvas></div>
+      <p class="now" id="spot"><b>시·도</b><span>돌리면 모이고 나뉩니다</span></p>
+      <div class="deck" id="placeDial"></div>
+    </div>
+    <div class="txt">
+      <h2>어디서 찍었는지만 기억나도 됩니다</h2>
+      <p>사진을 찍은 곳끼리 육각형으로 모아 둡니다. 다이얼을 오른쪽으로 돌리면 동네가 시군구로, 시·도로, 전국으로 모이고 왼쪽으로 돌리면 다시 나뉩니다.</p>
+      <p>해외에서 찍은 사진이 있으면 나라별로도 보입니다. 사진이 많은 곳은 칸을 넓게 차지하고, 몇 장 안 되는 곳은 전체 목록에서 찾을 수 있습니다.</p>
     </div>
   </div>
 </section>
 
-<section class="band find" id="app">
+<section class="band voice">
   <div class="wrap">
-    <div>
-      <h2>끝없이 밀어 올리지 않아도 됩니다</h2>
-      <dl>
-        <div><dt>다이얼로</dt><dd>옛 라디오 주파수를 맞추듯 돌리면 한 달씩 넘어갑니다. 달마다 잘 나온 사진이 표지로 나옵니다.</dd></div>
-        <div><dt>말로</dt><dd>“작년 여름 바다”, “강아지”처럼 말하면 찾아 줍니다.</dd></div>
-        <div><dt>사람·장소로</dt><dd>누구인지 알려 주고 ‘맞아요, 아니에요’로 답하면 그 사람 사진이 모입니다. 장소는 사진에 적힌 위치로 묶습니다.</dd></div>
-        <div><dt>꾸욱 눌러 앨범</dt><dd>마음에 드는 사진을 꾸욱 누르면 앨범에 담깁니다. 한 장을 여러 앨범에 넣어도 용량은 그대로입니다.</dd></div>
-        <div><dt>영상으로 나누기</dt><dd>고른 사진으로 짧은 영상을 만들어 가족 대화방에 보냅니다.</dd></div>
-      </dl>
+    <div class="txt">
+      <h2>말로 해도 찾습니다</h2>
+      <p>마이크를 누르고 찾는 사진을 말하면 됩니다.</p>
+      <div class="says" id="says"><button type="button" aria-pressed="true">“작년 여름 바다”</button><button type="button" aria-pressed="false">“강아지”</button><button type="button" aria-pressed="false">“작년 겨울 눈”</button></div>
     </div>
-    <figure>
-      <div class="frame"><img src="images/screens/found.jpg" alt="찾은 사진 화면" width="420" height="909" loading="lazy"></div>
-      <figcaption>휴대폰에 있는 사진을 그대로 읽어 보여 줍니다. 옮기거나 새로 올릴 필요가 없습니다.</figcaption>
-    </figure>
+    <div class="hits" id="hits" aria-live="polite"><img src="images/photos/cove.jpg" alt="‘작년 여름 바다’로 찾은 사진 예시"><img src="images/photos/beach1.jpg" alt=""><img src="images/photos/hammock.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="three" tabindex="0" role="group" aria-label="사람, 앨범, 영상 화면">
+      <figure><div class="phone"><img src="images/screens/people.jpg" alt="사람 화면. 다이얼로 고른 엄마의 칸이 커지고 사진 두 장이 튀어나와 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>이름을 알려 주면 모입니다</h3><p class="dim">누구인지 알려 주고 ‘맞아요, 아니에요’로 답하면 그 사람 사진이 모입니다. 하루 한 번 ‘1년 전 오늘’ 사진 속 얼굴이 누구인지 알림으로 묻기도 합니다.</p></figcaption></figure>
+      <figure><div class="phone"><img src="images/screens/album.jpg" alt="앨범 화면. 책 모양 앨범이 선반에 세 권씩 놓여 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>꾹 눌러 앨범에 담습니다</h3><p class="dim">마음에 드는 사진을 꾹 누르면 앨범에 담을 수 있습니다. 한 장을 여러 앨범에 넣어도 용량은 그대로입니다.</p></figcaption></figure>
+      <figure><div class="phone"><img src="images/screens/video.jpg" alt="영상 화면. 찍은 영상이 해마다 한 묶음으로 쌓여 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>영상도 보고 비웁니다</h3><p class="dim">찍은 영상, 받은 영상, 화면 녹화를 따로 모읍니다. 자리를 많이 차지하는 영상은 골라서 휴지통으로 보내고, 고른 사진으로 짧은 영상을 만들어 가족에게 보낼 수도 있습니다.</p></figcaption></figure>
+    </div>
+    <p class="sample dim">이 페이지의 사진과 이름, 장수는 모두 예시입니다. 실제 앱은 휴대폰에 있는 사진을 그대로 읽어 보여 주므로 옮기거나 새로 올릴 필요가 없습니다.</p>
   </div>
 </section>
 
 <!-- 만든 이야기: 대표가 한 말. 문장을 바꾸지 않음 -->
-<section class="band leather why" id="why">
+<section class="band white why" id="why">
   <div class="wrap">
     <h2>왜 만들었나</h2>
     <div class="cols">
@@ -231,25 +94,24 @@ a{color:inherit}
       </article>
     </div>
     <p class="big">우리는 그저 그때 그 사진을 빨리 찾고, 다시 보고, 나누면서 함께 웃고 싶다.</p>
+    <p class="more"><a href="https://blog.naver.com/cornerstone_dylan/224484134347">블로그에서 만들게 된 이야기 읽기</a></p>
   </div>
 </section>
 
 <section class="band get" id="start">
   <span id="beta"></span>
   <div class="wrap" id="download">
-    <figure><div class="frame"><img src="images/screens/bigtext.jpg" alt="크게 보기 화면. 글씨와 버튼이 크다" width="420" height="909" loading="lazy"></div></figure>
-    <div>
+    <div class="phone"><img src="images/screens/easy.jpg" alt="크게 보기 화면. 사진 한 장 아래에 사람, 날짜, 장소, 앨범 단추와 주황색 말로 찾기 단추가 크게 있다" width="800" height="1640" loading="lazy"></div>
+    <div class="txt">
       <h2>부모님 휴대폰에 깔아 드리세요</h2>
+      <p>‘크게 보기’ 화면은 사진을 한 장씩 크게 보여 줍니다. 이전, 말로 찾기, 다음 단추가 언제나 같은 자리에 있고, 실수로 사진을 지울 수 있는 단추는 넣지 않았습니다.</p>
       <ol>
         <li>Google Play에서 ‘사진 쉽게 보기’를 설치합니다.</li>
-        <li>처음 켜면 사진 보기를 ‘모두 허용’으로 고릅니다.</li>
-        <li>설정에서 ‘크게 보기’를 켜면 글씨와 버튼이 커집니다.</li>
-        <li>마음에 드는 사진을 꾸욱 눌러 첫 앨범을 만들어 보세요.</li>
+        <li>처음 켜면 사진과 동영상 보기를 ‘모두 허용’으로 고릅니다.</li>
+        <li>오른쪽 위 설정 단추를 누르고, ‘화면 모양’에서 글씨가 큰 화면을 고릅니다.</li>
+        <li>‘말로 찾기’를 눌러 “바다”나 “강아지”를 함께 말해 보세요.</li>
       </ol>
-      <div class="row">
-        <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
-        <button class="btn edge" type="button" id="copy">설치 링크 복사</button>
-      </div>
+      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a><button class="key" type="button" id="copy">설치 링크 복사</button></div>
       <p class="done" id="done" role="status"></p>
       <p class="fine">처음에는 사진 내용과 위치를 뒤에서 천천히 살펴 둡니다. 사진이 많으면 말로 찾기가 다 준비되기까지 시간이 걸릴 수 있습니다.</p>
     </div>
@@ -257,106 +119,54 @@ a{color:inherit}
 </section>
 
 <!-- 개인정보처리방침과 같은 내용. 불리한 것도 빼지 않음 -->
-<section class="band safe" id="promise">
+<section class="band white safe" id="promise">
   <div class="wrap">
     <h2>사진은 휴대폰 안에 있습니다</h2>
-    <p class="intro">가족 사진을 다루는 앱이라 숨기지 않고 적습니다.</p>
+    <p class="intro dim">가족 사진을 다루는 앱이라 숨기지 않고 적습니다.</p>
     <div class="cols">
       <div><h3>휴대폰 안에서만</h3><ul>
-        <li>사진을 읽어 보여 줄 뿐, 복사하거나 옮기지 않습니다.</li>
+        <li>사진과 영상을 읽어 보여 줄 뿐, 복사하거나 옮기지 않습니다.</li>
         <li>앨범과 즐겨찾기는 사진 번호와 이름만 적어 둡니다.</li>
         <li>‘바다’, ‘강아지’ 같은 사진 내용은 휴대폰 안의 인식 모델로 알아봅니다.</li>
         <li>사람별 보기는 직접 켰을 때만, 얼굴 특징값을 휴대폰 안에서 계산합니다.</li>
+        <li>‘1년 전 오늘’ 알림도 휴대폰 안에서 정해 띄웁니다. 잠금 화면에는 글만 나옵니다.</li>
         <li>앱을 지우면 이 기록도 함께 지워집니다.</li>
       </ul></div>
       <div><h3>밖으로 나가는 것</h3><ul>
         <li>장소 이름을 알아내려고 사진의 위도·경도만 휴대폰 기본 위치 서비스(구글)에 물어봅니다. 사진은 보내지 않습니다.</li>
         <li>말로 찾기는 휴대폰의 음성 인식이 처리하며, 기기에 따라 구글 음성 인식을 거칠 수 있습니다. 녹음은 저장하지 않습니다.</li>
         <li>구글 ML Kit가 오류 진단과 성능 개선용으로 기기·앱 정보와 성능 수치를 구글에 보냅니다. 사진·얼굴·음성은 아닙니다.</li>
+        <li>‘친구에게 추천하기’를 누르면 추천 글과 스토어 주소만, 직접 고른 앱으로 넘어갑니다.</li>
       </ul></div>
       <div><h3>하지 않는 것</h3><ul>
         <li>회원가입</li>
         <li>광고, 사용 분석 도구</li>
         <li>사진·얼굴 정보를 회사 서버로 보내기</li>
         <li>개인정보 판매·제3자 제공</li>
-        <li>바로 지우기. 지운 사진은 휴대폰 휴지통으로 가고, 안드로이드가 먼저 확인합니다.</li>
+        <li>연락처 읽기. 연락처 사진으로 쓸 때도 어느 연락처인지는 휴대폰의 연락처 앱에서 직접 고릅니다.</li>
+        <li>바로 지우기. 지운 사진과 영상은 휴대폰 휴지통으로 가고, 안드로이드가 먼저 확인합니다.</li>
       </ul></div>
     </div>
-    <p class="more"><a href="https://dylandgc.github.io/photo-easy-policy/">개인정보처리방침 전체 보기</a></p>
+    <p class="more"><a href="privacy.html">개인정보처리방침 전체 보기</a></p>
   </div>
 </section>
-
 </main>
 
-<footer class="foot leather">
+<footer class="foot">
   <div class="wrap">
     <div>
-      <div class="logo"><img src="images/icon.png" alt="" width="36" height="36">사진 쉽게 보기</div>
+      <div class="name"><svg class="logo" viewBox="0 -70 159 140" aria-hidden="true"><g transform="translate(37.5 0)"><path d="M30 0A30 30 0 1 0 20 22.4"/><path class="hand" d="M-22 0H37.5"/></g><path transform="translate(121.5 0)" d="M30 0A30 30 0 1 0-30 0A30 30 0 1 0 30 0M-30-37.5V66"/></svg>사진 쉽게 보기</div>
       <p>똥개미컴퍼니(DGC)</p>
       <p>써 보고 불편한 점은 <a href="mailto:dgc.official.2026@gmail.com">dgc.official.2026@gmail.com</a>으로 알려 주세요.</p>
-      <p>이 홈페이지는 방문 기록을 모으지 않습니다.</p>
+      <p>이 홈페이지는 방문 기록을 모으지 않습니다. <a href="credits.html">사진 출처</a></p>
     </div>
-    <a class="btn brass" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
   </div>
 </footer>
-
-<script>
-{
-  const views = [
-    ['다이얼', '다이얼을 돌리면 한 달씩, 사진이 필름처럼 넘어갑니다.', -112],
-    ['말로 찾기', '“작년 여름 제주 바다”처럼 말하면 찾아 줍니다.', -68],
-    ['찾은 사진', '찾은 사진이 한 화면에 모입니다.', 68],
-    ['크게 보기', '설정에서 켜면 글씨와 버튼이 커집니다.', 112]
-  ];
-  const $ = id => document.getElementById(id);
-  const knob = $('knob'), mark = $('mark'), imgs = [...$('screen').children], btns = [...document.querySelectorAll('.tune button')];
-  let now = 0;
-  const show = i => {
-    if (i !== now) $('say').textContent = views[i][1];
-    now = i;
-    mark.style.transform = `rotate(${views[i][2]}deg)`;
-    imgs.forEach((m, k) => { m.classList.toggle('on', k === i); m.setAttribute('aria-hidden', k !== i); });
-    btns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-    knob.setAttribute('aria-valuenow', i + 1);
-    knob.setAttribute('aria-valuetext', views[i][0]);
-  };
-  show(0);
-  btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
-  knob.addEventListener('keydown', e => {
-    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    show(Math.max(0, Math.min(3, now + step)));
-  });
-
-  // 돌리기: 손가락이 움직인 각도만큼 표시선이 따라가고, 가장 가까운 이름의 화면이 뜸
-  const at = e => { const r = knob.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; };
-  let last = null, turn = 0, moved = 0;
-  knob.addEventListener('pointerdown', e => { knob.setPointerCapture(e.pointerId); last = at(e); turn = views[now][2]; moved = 0; });
-  knob.addEventListener('pointermove', e => {
-    if (last === null) return;
-    const a = at(e), d = ((a - last + 540) % 360) - 180;
-    last = a; moved += Math.abs(d);
-    turn = Math.max(-125, Math.min(125, turn + d));
-    const i = views.reduce((best, v, k) => Math.abs(v[2] - turn) < Math.abs(views[best][2] - turn) ? k : best, 0);
-    if (i !== now) show(i);
-    mark.style.transition = 'none';
-    mark.style.transform = `rotate(${turn}deg)`;
-  });
-  const drop = e => {
-    if (last === null) return;
-    last = null; mark.style.transition = '';
-    show(e.type === 'pointerup' && moved < 4 ? (now + 1) % 4 : now); // 돌리지 않고 누르기만 하면 다음 화면
-  };
-  knob.addEventListener('pointerup', drop);
-  knob.addEventListener('pointercancel', drop);
-
-  const link = 'https://play.google.com/store/apps/details?id=com.dgc.photoeasy';
-  $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(link); $('done').textContent = '복사했어요. 가족 대화방에 붙여 넣어 주세요.'; }
-    catch { $('done').textContent = '복사가 안 되면 이 주소를 길게 눌러 복사해 주세요: ' + link; }
-  });
-}
-</script>
+<script src="js/data.js"></script>
+<script src="js/dial.js"></script>
+<script src="js/film.js"></script>
+<script src="js/hive.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
