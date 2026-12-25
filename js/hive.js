@@ -96,7 +96,7 @@ class Hive {
   }
   /** 움직일 때 쓰는 줄인 사진. 원본을 매번 줄이지 않으려고 한 번만 만들어 둠 */
   small(pic) {
-    let c = this.img.get(pic); if (c) return c; const im = load(pic); if (!ready(im)) return null; const w = im.naturalWidth, h = im.naturalHeight, z = Math.min(1, 460 / Math.min(w, h)); if (z > .9) return im;
+    let c = this.img.get(pic); if (c) return c; const im = load(pic); if (!ready(im)) return ready(PRE[pic]) ? PRE[pic] : null; const w = im.naturalWidth, h = im.naturalHeight, z = Math.min(1, 460 / Math.min(w, h)); if (z > .9) return im;
     c = document.createElement('canvas'); c.width = w * z; c.height = h * z; c.naturalWidth = c.width; c.naturalHeight = c.height; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); this.img.set(pic, c); return c;
   }
   /** 멈춰 있을 때 옆 단계 그림과 줄인 사진을 미리 만들어 둠 */
@@ -106,7 +106,7 @@ class Hive {
   sheet(l) {
     const key = l + ':' + this.lay[l].gs.map(g => ITEMS[g.ids[0]].pic).join(), old = this.lay[l].sheet; if (old?.key === key) return old.c;
     const L = this.lay[l], c = document.createElement('canvas'), g = c.getContext('2d'); let whole = true; c.width = this.el.width; c.height = this.el.height; g.scale(this.k, this.k);
-    const photo = (pic, x, y, w, h) => { const im = load(pic); if (ready(im)) cover(g, im, x, y, w, h); else { whole = false; g.fillStyle = '#c9cecf'; g.fillRect(x, y, w, h); im.addEventListener('load', () => { L.sheet = null; clearTimeout(this.wait); this.wait = setTimeout(() => this.draw(), 30); }, { once: true }); } };
+    const photo = (pic, x, y, w, h) => { const im = load(pic); if (ready(im)) cover(g, im, x, y, w, h); else { whole = false; if (ready(PRE[pic])) cover(g, PRE[pic], x, y, w, h); else { g.fillStyle = '#c9cecf'; g.fillRect(x, y, w, h); } im.addEventListener('load', () => { L.sheet = null; clearTimeout(this.wait); this.wait = setTimeout(() => this.draw(), 30); }, { once: true }); } };
     const spots = i => [...L.gs[i].cells.map(j => [...L.cell[j], j]), ...L.bleed.flatMap((p, b) => L.own[L.edge[b]] === i ? [[...p, L.edge[b]]] : [])];
     L.gs.forEach((q, i) => {
       const P = spots(i), [x0, y0, x1, y1] = q.box;

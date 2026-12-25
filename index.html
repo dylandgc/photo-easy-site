@@ -16,10 +16,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preload" href="font/ep-site.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/photos/maple.jpg" as="image">
+<link rel="preload" href="images/photos/maple.webp" as="image">
 <link rel="icon" type="image/png" href="images/ep-icon.png">
 <link rel="apple-touch-icon" href="images/ep-icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <!-- 흰 카메라 화면판. 예전에 공유한 #beta, #download 주소는 '받기' 구획으로 이어짐. 방문 분석·광고·쿠키 없음. -->
@@ -37,7 +37,7 @@
     <h1>수천 장의 사진,<br>다이얼 하나로 그때로.</h1>
     <div>
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
-      <p class="fine">무료, 광고 없음, 회원가입 없음. 안드로이드 10 이상에서 쓸 수 있고, 아이폰용은 아직 없습니다.</p>
+      <p class="fine">무료 · 광고 없음 · 회원가입 없음 · 안드로이드 10 이상 (아이폰 미지원)</p>
     </div>
   </div>
   <div class="film"><canvas id="film" role="img" aria-label="달마다 한 장씩 사진이 이어진 필름"></canvas></div>
@@ -54,7 +54,7 @@
     </div>
     <div class="txt">
       <h2>어디서 찍었는지만 기억나도 됩니다</h2>
-      <p>사진을 찍은 곳끼리 육각형으로 모아 둡니다. 다이얼을 오른쪽으로 돌리면 동네가 시군구로, 시·도로, 전국으로 모이고 왼쪽으로 돌리면 다시 나뉩니다.</p>
+      <p>찍은 곳끼리 육각형으로 묶여 있어요. 다이얼을 돌리면 동네 → 시·도 → 전국으로 모였다가 다시 펼쳐집니다.</p>
       <p>해외에서 찍은 사진이 있으면 나라별로도 보입니다. 사진이 많은 곳은 칸을 넓게 차지하고, 몇 장 안 되는 곳은 전체 목록에서 찾을 수 있습니다.</p>
     </div>
   </div>
@@ -67,22 +67,22 @@
       <p>마이크를 누르고 찾는 사진을 말하면 됩니다.</p>
       <div class="says" id="says"><button type="button" aria-pressed="true">“작년 여름 바다”</button><button type="button" aria-pressed="false">“강아지”</button><button type="button" aria-pressed="false">“작년 겨울 눈”</button></div>
     </div>
-    <div class="hits" id="hits" aria-live="polite"><img loading="lazy" src="images/photos/cove.jpg" alt="‘작년 여름 바다’로 찾은 사진 예시"><img loading="lazy" src="images/photos/beach1.jpg" alt=""><img loading="lazy" src="images/photos/hammock.jpg" alt=""></div>
+    <div class="hits" id="hits" aria-live="polite"><img fetchpriority="low" src="images/photos/cove.webp" alt="‘작년 여름 바다’로 찾은 사진 예시"><img fetchpriority="low" src="images/photos/beach1.webp" alt=""><img fetchpriority="low" src="images/photos/hammock.webp" alt=""></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <div class="three" tabindex="0" role="group" aria-label="사람, 앨범, 영상 화면">
-      <figure><div class="phone"><img src="images/screens/people.jpg" alt="사람 화면. 다이얼로 고른 엄마의 칸이 커지고 사진 두 장이 튀어나와 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>이름을 알려 주면 모입니다</h3><p class="dim">누구인지 알려 주고 ‘맞아요, 아니에요’로 답하면 그 사람 사진이 모입니다. 하루 한 번 ‘1년 전 오늘’ 사진 속 얼굴이 누구인지 알림으로 묻기도 합니다.</p></figcaption></figure>
-      <figure><div class="phone"><img src="images/screens/album.jpg" alt="앨범 화면. 책 모양 앨범이 선반에 세 권씩 놓여 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>꾹 눌러 앨범에 담습니다</h3><p class="dim">마음에 드는 사진을 꾹 누르면 앨범에 담을 수 있습니다. 한 장을 여러 앨범에 넣어도 용량은 그대로입니다.</p></figcaption></figure>
-      <figure><div class="phone"><img src="images/screens/video.jpg" alt="영상 화면. 찍은 영상이 해마다 한 묶음으로 쌓여 있다" width="800" height="1640" loading="lazy"></div><figcaption><h3>영상도 보고 비웁니다</h3><p class="dim">찍은 영상, 받은 영상, 화면 녹화를 따로 모읍니다. 자리를 많이 차지하는 영상은 골라서 휴지통으로 보내고, 고른 사진으로 짧은 영상을 만들어 가족에게 보낼 수도 있습니다.</p></figcaption></figure>
+      <figure><div class="phone" style="background-image:url(data:image/webp;base64,UklGRlIBAABXRUJQVlA4IEYBAACwBwCdASoSACUAPt1iqU+opSOiKqgBEBuJQBgBqbEzDwble8ANLW0IH5zlDRSK3OBbwi1l6KQwpUG7LuQtjmXiS8Ugu8wAAP7gBbaY3OCrBLWZGWR5LQomhUKEsBwiEPwyZfPaAsRaieNk5h8jJ6pa3CUcGVmIATs/kjME/ojtjI026hITFmm3Pc/DigcKSE010sngHDP64feJqZvvSWNbH/UN67dg3uIQEASFaBS52Hx/rpupVqQlP7MZJoDFcbNc/Hu+fYV+TKmJGqPp0WotSUniuXhQSD1fb6/UQMTWp/jJdOJrJzlFXZwtjQSLDndQpm6XNdKgQca+HJSoq9PWZf5is5nesl8/C1ojwgw8KJ+FoyMEosfy3sgUR0rXbzNkSmxsuE+eesF9dyAmT8mmAV5CzmQiFYHEy4tTeW6VFCfgAAAAAA==)"><img src="images/screens/people.webp" alt="사람 화면. 다이얼로 고른 엄마의 칸이 커지고 사진 두 장이 튀어나와 있다" width="800" height="1640" fetchpriority="low"></div><figcaption><h3>이름을 알려 주면 모입니다</h3><p class="dim">누구인지 알려 주고 ‘맞아요, 아니에요’로 답하면 그 사람 사진이 모입니다. 하루 한 번 ‘1년 전 오늘’ 사진 속 얼굴이 누구인지 알림으로 묻기도 합니다.</p></figcaption></figure>
+      <figure><div class="phone" style="background-image:url(data:image/webp;base64,UklGRlQBAABXRUJQVlA4IEgBAABwBwCdASoSACUAPt1gqE+opSOiKqgBEBuJZAC98SGJ/l2DfA+ndcJpRDBTm726FrFBjQRA3GIXSavyi7+WLUfFow9QAAD+7aDgxwCqGhECiIlQrJ9gUefQFC99pEhqgihF8nJaXhoWcnfJc1b4ibG1Fq+QXPXPW16eYcdQ3a1YfcoWjBtW9fruc9QPFwD92SWNzpG1U+YswTAvJQeY+6x9/A/GEC9d4oDPiZPGp4IhimMBUI4h9eRkBrf5xS7dqtsQz6GLyS2JFziCBknHhh5w/2sII4f9V9SSeiF7KpFDdtJLGvVN66zPOZPdGFgCNk7mikMOncHkJK9mQrCC3OmrH6BZideV0SBEBLYIZvSB1EdMU/VqZy5fQPnXw6zgWLGBFv3f3aANaibTQ5hEidWjFuVqUmBkzpXLDIBJStpoLaWeQybmdAAA)"><img src="images/screens/album.webp" alt="앨범 화면. 책 모양 앨범이 선반에 세 권씩 놓여 있다" width="800" height="1640" fetchpriority="low"></div><figcaption><h3>꾹 눌러 앨범에 담습니다</h3><p class="dim">마음에 드는 사진을 꾹 누르면 앨범에 담을 수 있습니다. 한 장을 여러 앨범에 넣어도 용량은 그대로입니다.</p></figcaption></figure>
+      <figure><div class="phone" style="background-image:url(data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAADwBgCdASoSACUAPt1iqU+opSOiKqgBEBuJYgCqfTM/+2oBn2iL+GZ8tJ3HTC+78VwnE6bZ/WAJNPTtTL9B3lDQAP7g15kT/P4Zs7L9d56xcVJQ6zS/qN6+TS+DvPsB5tobXXfh4ax276JZNTm/7ew5972/p/xQ90yUOXLuhqS30+vvp4lTxlfJsU0UtJ/wvRx2BbyL9zuMznN2joDxWW4SNRPJYmfObAA3buzbHDYqdqth/NwmreMFp9BnnANYLQCn8F9xekxLFHSx1hb22dlNX/OriTxupBxr/otyW4yJ4c6iYJBKeTrofpca5ATf11d1qOqKMQMwyaccvBzdgWVIi8GdVDT4XCh5TSOrDGg4I4Yt53tqMKnFriCAAA==)"><img src="images/screens/video.webp" alt="영상 화면. 찍은 영상이 해마다 한 묶음으로 쌓여 있다" width="800" height="1640" fetchpriority="low"></div><figcaption><h3>영상도 보고 비웁니다</h3><p class="dim">찍은 영상, 받은 영상, 화면 녹화를 따로 모읍니다. 자리를 많이 차지하는 영상은 골라서 휴지통으로 보내고, 고른 사진으로 짧은 영상을 만들어 가족에게 보낼 수도 있습니다.</p></figcaption></figure>
     </div>
-    <p class="sample dim">이 페이지의 사진과 이름, 장수는 모두 예시입니다. 실제 앱은 휴대폰에 있는 사진을 그대로 읽어 보여 주므로 옮기거나 새로 올릴 필요가 없습니다.</p>
+    <p class="sample dim">예시 화면이에요. 실제 앱은 폰에 있는 사진을 그대로 불러옵니다.</p>
   </div>
 </section>
 
-<!-- 만든 이야기: 대표가 한 말. 문장을 바꾸지 않음 -->
+<!-- 만든 이야기: 대표가 쓰고 고른 문장. 대표가 바꾸자고 할 때만 고침 -->
 <section class="band white why" id="why">
   <div class="wrap">
     <h2>왜 만들었나</h2>
@@ -90,7 +90,7 @@
       <article>
         <h3>손주 사진 한 장에 15분</h3>
         <p>손주 사진 한 장을 찾느라 15분 넘게 화면을 넘기고 계시는 어머니를 보다가 시작했다.</p>
-        <p>클라우드 동기화는 어렵고 헷갈리는 것이 많다. 휴대전화에 기본으로 들어 있는 갤러리 앱도 쓰는 사람에게 친절하지 않다.</p>
+        <p>클라우드 동기화는 어렵고 헷갈리는 것이 많다. 기본 갤러리 앱도 부모님 쓰시기엔 영 복잡하다.</p>
       </article>
       <article>
         <h3>내가 먼저 쓰고 싶어졌다</h3>
@@ -98,7 +98,7 @@
         <p>장소별·사람별·시기별로 빠르게 찾고, 앨범은 간편하게 만든다. 간단한 영상을 만들어 나누는 것도 된다.</p>
       </article>
     </div>
-    <p class="big">우리는 그저 그때 그 사진을 빨리 찾고, 다시 보고, 나누면서 함께 웃고 싶다.</p>
+    <p class="big">예전 사진 찾는 데 15분씩 쓰지 않으려고 만든 앱이다.</p>
     <p class="more"><a href="https://blog.naver.com/cornerstone_dylan/224484134347">블로그에서 만들게 된 이야기 읽기</a></p>
   </div>
 </section>
@@ -106,7 +106,7 @@
 <section class="band get" id="start">
   <span id="beta"></span>
   <div class="wrap" id="download">
-    <div class="phone"><img src="images/screens/easy.jpg" alt="크게 보기 화면. 사진 한 장 아래에 사람, 날짜, 장소, 앨범 단추와 주황색 말로 찾기 단추가 크게 있다" width="800" height="1640" loading="lazy"></div>
+    <div class="phone" style="background-image:url(data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAABQBgCdASoSACUAPt1epE0opSMiKq35EBuJZQDCgd0YpfzYf7TR0M8VKdkWGKhVSTXvjhs+jY77PL8AAAD+8BPVOu0IKwXo5u5h4Wvz1LEkmX0bnWRyXwRhbbtf6pVrYdfV7kRhHUxxbIZRFuw7pnnHgWaB3eFwCSYKX4r/8SPl67NHfB9NZzno4RvtWgfJP9c9lQexjpWHIPqjq/L6VPsw9Cur+Jt+7mc0lBqy7aGvzIJakH2FNQkHcfggqzNnmYfQ7E28gV9rPoBVXT37L4ff3wfOK/NtWSPZ9ntsP4yyVAH9kpPpC07lhpuy0CUXZ8B2WItpCP8UFXazMdmg8HjEVTQlLAoBVCkIyAAA)"><img src="images/screens/easy.webp" alt="크게 보기 화면. 사진 한 장 아래에 사람, 날짜, 장소, 앨범 단추와 주황색 말로 찾기 단추가 크게 있다" width="800" height="1640" fetchpriority="low"></div>
     <div class="txt">
       <h2>부모님 휴대폰에 깔아 드리세요</h2>
       <p>‘크게 보기’ 화면은 사진을 한 장씩 크게 보여 줍니다. 이전, 말로 찾기, 다음 단추가 언제나 같은 자리에 있고, 실수로 사진을 지울 수 있는 단추는 넣지 않았습니다.</p>
@@ -168,10 +168,11 @@
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
   </div>
 </footer>
-<script src="js/data.js?v=3"></script>
-<script src="js/dial.js?v=3"></script>
-<script src="js/film.js?v=3"></script>
-<script src="js/hive.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/tiny.js?v=4"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/dial.js?v=4"></script>
+<script src="js/film.js?v=4"></script>
+<script src="js/hive.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

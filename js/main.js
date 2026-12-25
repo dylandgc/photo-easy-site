@@ -28,7 +28,7 @@
   const says = [...$('#says').children], hits = [...$('#hits').children];
   says.forEach((b, i) => b.addEventListener('click', () => {
     says.forEach(q => q.setAttribute('aria-pressed', q === b));
-    hits.forEach((im, k) => { im.src = `images/photos/${FOUND[i][k]}.jpg`; });
+    hits.forEach((im, k) => { im.src = `images/photos/${FOUND[i][k]}.webp`; im.style.background = `center/cover url(${TINY[FOUND[i][k]]})`; });
     hits[0].alt = `${b.textContent.replace(/[“”]/g, '‘').replace(/‘$/, '’')}로 찾은 사진 예시`;
   }));
 
@@ -41,7 +41,10 @@
   document.fonts.ready.then(() => monthDial.size());
   // 장소 화면은 계산과 사진이 많아, 화면에 보이기 시작할 때 준비
   const near = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect(); document.fonts.ready.then(startHive); });
-  addEventListener('load', () => setTimeout(() => near.observe($('#hive')), 300));
+  near.observe($('#hive'));
+  // 첫 화면이 다 뜨면, 장소 화면이 처음 보일 때 쓸 사진을 미리 받아 둠
+  addEventListener('load', () => setTimeout(() => groupsOf(2).flatMap(q => q.each ? q.ids : [q.ids[0]]).forEach(i => load(ITEMS[i].pic)), 200));
+  tinyReady.then(() => { film.tex.clear(); film.later(); });
   let w = innerWidth, wait;
   // 휴대폰에서 주소창이 접힐 때는 폭이 그대로이므로 다시 그리지 않음
   addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(wait); wait = setTimeout(() => { film.size(); monthDial.size(); hive?.size(); placeDial?.size(); }, 120); });

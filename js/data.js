@@ -1,4 +1,4 @@
-// 소개 사이트에 쓰는 보기 자료. 사진은 images/photos/<이름>.jpg, 숫자와 지역은 예시
+// 소개 사이트에 쓰는 보기 자료. 사진은 images/photos/<이름>.webp, 숫자와 지역은 예시
 const SEASON = [
   ['frost', 'cabin', 'snowdog', 'kimchi', 'p_snow', 'candle'], ['alps', 'tofu', 'tabby', 'frost', 'choco', 'yawncat'],
   ['tulip', 'path', 'schnau', 'rosepot', 'croiss', 'siam'], ['blossom', 'pinkb', 'blossom2', 'pavilion', 'tulip2', 'p_field'],
@@ -27,7 +27,15 @@ const LANDS = [['이탈리아', '베네치아', 286, 9, .25, .6, ['venice', 'ven
   ['싱가포르', '싱가포르', 22, 1, .65, 1, ['night']], ['크로아티아', '두브로브니크', 18, 2, .3, .7, ['bay']], ['필리핀', '세부', 13, 2, .9, .95, ['palm']], ['베트남', '다낭', 9, 2, .75, .75, ['pho']]];
 const PLACES = { home: { name: '해외 사진 없음', levels: ['동네', '시군구', '시·도', '지방', '전국'] }, away: { name: '해외 사진 있음', levels: ['동네', '시군구', '시·도', '지방', '전국', '나라'] } };
 const IMG = {};
-const load = n => IMG[n] ||= Object.assign(new Image(), { src: `images/photos/${n}.jpg` });
+/** 사진 받기. 도중에 끊기면 두 번까지 다시 받음 */
+const load = n => {
+  if (IMG[n]) return IMG[n]; const im = IMG[n] = new Image(), src = `images/photos/${n}.webp`; let left = 2;
+  im.onerror = () => { if (left--) setTimeout(() => { im.src = `${src}?again=${left}`; }, 700); };
+  im.src = src; return im;
+};
+// 미리보기는 페이지에 들어 있어 바로 뜸
+const PRE = Object.fromEntries(Object.entries(TINY).map(([n, src]) => [n, Object.assign(new Image(), { src })]));
+const tinyReady = Promise.allSettled(Object.values(PRE).map(im => im.decode()));
 const ready = im => im.complete && im.naturalWidth > 0;
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

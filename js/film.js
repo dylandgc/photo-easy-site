@@ -26,7 +26,7 @@ class Film {
   }
   frame(i) {
     if (this.tex.has(i)) return this.tex.get(i);
-    const M = MONTHS[((i % 24) + 24) % 24], im = M && load(lead(M.y + '.' + M.m, M.pics));
+    const M = MONTHS[((i % 24) + 24) % 24], name = M && lead(M.y + '.' + M.m, M.pics), im = M && load(name);
     if (im && !ready(im)) { im.addEventListener('load', () => { this.tex.delete(i); this.later(); }, { once: true }); }
     const [base, ink] = FILM[this.mood], F = this.F, H = this.H, b = this.band;
     const c = canvas(F, H, g => {
@@ -34,7 +34,8 @@ class Film {
       const n = 12, st = F / n; g.fillStyle = '#dfe1e1';
       for (let j = 0; j < n; j++) for (const y of [b * .2, H - b * .8]) { g.beginPath(); g.roundRect(st * (j + .24), y, st * .52, b * .6, 2); g.fill(); }
       g.save(); g.beginPath(); g.roundRect(4, b + 1, F - 8, H - b * 2 - 2, 3); g.clip();
-      if (im && ready(im)) cover(g, im, 4, b, F - 8, H - b * 2); else { g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(4, b, F - 8, H - b * 2); }
+      const pic = im && (ready(im) ? im : ready(PRE[name]) && PRE[name]);
+      if (pic) cover(g, pic, 4, b, F - 8, H - b * 2); else { g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(4, b, F - 8, H - b * 2); }
       g.restore();
       if (M) { const t = `${M.y}. ${M.m}`; g.font = `700 ${clamp(b * .66, 10, 14)}px sans-serif`; const w = g.measureText(t).width + 10; g.fillStyle = base; g.fillRect(12, H - b, w, b); g.fillStyle = ink; g.textBaseline = 'middle'; g.fillText(t, 17, H - b / 2); }
     }, this.k);
