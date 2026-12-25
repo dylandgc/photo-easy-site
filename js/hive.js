@@ -23,10 +23,17 @@ function groupsOf(l) {
   return G;
 }
 class Hive {
-  constructor(el) { this.el = el; this.t = 0; this.pick = null; this.img = new Map(); this.groups = LEVELS.map((_, l) => groupsOf(l)); this.total = this.groups.at(-1).reduce((s, g) => s + g.sum, 0); this.size(); }
+  constructor(el) { this.el = el; this.t = 0; this.pick = null; this.img = new Map(); this.groups = LEVELS.map((_, l) => groupsOf(l)); this.total = this.groups.at(-1).reduce((s, g) => s + g.sum, 0); this.lay = []; this.go = []; }
+  /** 처음 여는 준비. 단계마다 쉬어 가며 계산해 화면이 멈추지 않게 하고, 보일 단계부터 그림 */
+  async open(t) {
+    const rest = () => new Promise(r => setTimeout(r)); this.fit(); this.lay[t] = this.plan(this.groups[t]); this.draw(t);
+    for (let l = 0; l < LEVELS.length; l++) if (l !== t) { await rest(); this.lay[l] = this.plan(this.groups[l]); }
+    for (let l = 0; l < LEVELS.length - 1; l++) { await rest(); this.go[l] = this.match(this.lay[l], this.lay[l + 1]); }
+    this.ahead(t);
+  }
+  fit() { const w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight, k = this.k = Math.min(devicePixelRatio || 1, 2); this.el.width = w * k; this.el.height = h * k; }
   size() {
-    const w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight, k = this.k = Math.min(devicePixelRatio || 1, 2);
-    this.el.width = w * k; this.el.height = h * k; this.lay = this.groups.map(gs => this.plan(gs)); this.go = LEVELS.slice(1).map((_, l) => this.match(this.lay[l], this.lay[l + 1])); this.draw();
+    this.fit(); this.lay = this.groups.map(gs => this.plan(gs)); this.go = LEVELS.slice(1).map((_, l) => this.match(this.lay[l], this.lay[l + 1])); this.draw();
   }
   /** 칸 크기를 정하고, 사진 수와 가짓수를 반씩 본 비중대로 칸을 나눈 뒤 이웃한 칸끼리 덩어리로 묶음 */
   plan(gs) {

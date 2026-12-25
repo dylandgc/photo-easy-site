@@ -1,21 +1,20 @@
 {
   // 첫 화면: 다이얼이 필름을 감음. 받아 온 글꼴로 숫자를 그리도록 글꼴을 기다렸다가 한 번 더 그림
-  const film = new Film($('#film'), 'white');
+  const film = new Film($('#film'), 'white', 9);
   const month = $('#month b');
   const monthDial = new Dial($('#monthDial'), {
     name: '달 다이얼', deg: 30, wrap: true, labels: [...Array(12)].map((_, i) => i + 1 + ''), min: 0, max: MONTHS.length - 1, throw: 6, pos: 9, max_r: 320,
     say: p => `${MONTHS[p].y}년 ${MONTHS[p].m}월`, onMove: p => film.draw(p), onStep: p => { month.textContent = `${MONTHS[p].y}년 ${MONTHS[p].m}월`; },
   });
-  film.draw(9);
   swipe(film.el, monthDial, () => -1 / film.F, (x, y) => { const q = film.hit(x, y); if (typeof q === 'number' && q) monthDial.go(monthDial.goal + q); });
 
   // 장소: 다이얼을 오른쪽으로 돌리면 모이고, 왼쪽이면 나뉨
   usePlaces('away');
   let hive, placeDial;
   const spot = $('#spot b'), spotNote = $('#spot span');
-  const startHive = () => {
+  const startHive = async () => {
     if (hive) return;
-    hive = new Hive($('#hive')); hive.draw(2);
+    const first = new Hive($('#hive')); await first.open(2); hive = first;
     const cap = p => { const q = hive.pick && hive.info(hive.pick); spot.textContent = q ? q.name : LEVELS[p]; spotNote.textContent = q ? `사진 ${num2(q.sum)}장` : '돌리면 모이고 나뉩니다'; };
     placeDial = new Dial($('#placeDial'), {
       name: '장소 묶기 다이얼', deg: 30, dir: -1, labels: LEVELS, min: 0, max: LEVELS.length - 1, throw: 1.4, pos: 2,
@@ -39,7 +38,10 @@
     catch { $('#done').textContent = '복사가 안 되면 이 주소를 길게 눌러 복사해 주세요: ' + link; }
   });
 
-  document.fonts.ready.then(() => { startHive(); monthDial.size(); });
+  document.fonts.ready.then(() => monthDial.size());
+  // 장소 화면은 계산과 사진이 많아, 화면에 보이기 시작할 때 준비
+  const near = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect(); document.fonts.ready.then(startHive); });
+  addEventListener('load', () => setTimeout(() => near.observe($('#hive')), 300));
   let w = innerWidth, wait;
   // 휴대폰에서 주소창이 접힐 때는 폭이 그대로이므로 다시 그리지 않음
   addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(wait); wait = setTimeout(() => { film.size(); monthDial.size(); hive?.size(); placeDial?.size(); }, 120); });

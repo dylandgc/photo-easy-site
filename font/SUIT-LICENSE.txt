@@ -1,3 +1,6 @@
+이 사이트의 ep-site.woff2는 SUIT에서 쓰는 글자만 남기고 이름을 EP Site로 바꾼 판입니다.
+ep-site.woff2 is a renamed subset of SUIT.
+
 Copyright (c) 2022, SUNN (http://sun.fo/suit),
 with Reserved Font Name SUIT.
 

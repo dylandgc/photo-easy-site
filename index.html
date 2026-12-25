@@ -15,9 +15,11 @@
 <meta property="og:image" content="https://dylandgc.github.io/photo-easy-site/images/share-white.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<link rel="preload" href="font/ep-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/photos/maple.jpg" as="image">
 <link rel="icon" type="image/png" href="images/ep-icon.png">
 <link rel="apple-touch-icon" href="images/ep-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <!-- 흰 카메라 화면판. 예전에 공유한 #beta, #download 주소는 '받기' 구획으로 이어짐. 방문 분석·광고·쿠키 없음. -->
@@ -65,7 +67,7 @@
       <p>마이크를 누르고 찾는 사진을 말하면 됩니다.</p>
       <div class="says" id="says"><button type="button" aria-pressed="true">“작년 여름 바다”</button><button type="button" aria-pressed="false">“강아지”</button><button type="button" aria-pressed="false">“작년 겨울 눈”</button></div>
     </div>
-    <div class="hits" id="hits" aria-live="polite"><img src="images/photos/cove.jpg" alt="‘작년 여름 바다’로 찾은 사진 예시"><img src="images/photos/beach1.jpg" alt=""><img src="images/photos/hammock.jpg" alt=""></div>
+    <div class="hits" id="hits" aria-live="polite"><img loading="lazy" src="images/photos/cove.jpg" alt="‘작년 여름 바다’로 찾은 사진 예시"><img loading="lazy" src="images/photos/beach1.jpg" alt=""><img loading="lazy" src="images/photos/hammock.jpg" alt=""></div>
   </div>
 </section>
 
@@ -166,10 +168,10 @@
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
   </div>
 </footer>
-<script src="js/data.js"></script>
-<script src="js/dial.js"></script>
-<script src="js/film.js"></script>
-<script src="js/hive.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/dial.js?v=3"></script>
+<script src="js/film.js?v=3"></script>
+<script src="js/hive.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

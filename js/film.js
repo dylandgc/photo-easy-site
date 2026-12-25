@@ -1,7 +1,9 @@
 // 첫 화면: 공간에 놓인 S자 길을 따라 필름 띠를 가는 조각으로 나눠 그린다.
 const FILM = { white: ['#121212', '#ffb02e'], black: ['#63381f', '#ffc27a'], yellow: ['#141414', '#f3c40f'], leather: ['#14110d', '#e0a94e'] };
 class Film {
-  constructor(el, mood) { this.el = el; this.mood = mood; this.tex = new Map(); this.pos = 0; this.size(); }
+  constructor(el, mood, pos = 0) { this.el = el; this.mood = mood; this.tex = new Map(); this.pos = pos; this.size(); }
+  /** 사진이 여러 장 한꺼번에 도착해도 화면마다 한 번만 다시 그림 */
+  later() { this.raf ||= requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
   size() {
     const w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight, k = this.k = Math.min(devicePixelRatio || 1, 2.5);
     this.el.width = w * k; this.el.height = h * k; this.tex.clear();
@@ -25,7 +27,7 @@ class Film {
   frame(i) {
     if (this.tex.has(i)) return this.tex.get(i);
     const M = MONTHS[((i % 24) + 24) % 24], im = M && load(lead(M.y + '.' + M.m, M.pics));
-    if (im && !ready(im)) { im.addEventListener('load', () => this.draw(), { once: true }); }
+    if (im && !ready(im)) { im.addEventListener('load', () => { this.tex.delete(i); this.later(); }, { once: true }); }
     const [base, ink] = FILM[this.mood], F = this.F, H = this.H, b = this.band;
     const c = canvas(F, H, g => {
       g.fillStyle = base; g.fillRect(0, 0, F, H);
@@ -36,7 +38,7 @@ class Film {
       g.restore();
       if (M) { const t = `${M.y}. ${M.m}`; g.font = `700 ${clamp(b * .66, 10, 14)}px sans-serif`; const w = g.measureText(t).width + 10; g.fillStyle = base; g.fillRect(12, H - b, w, b); g.fillStyle = ink; g.textBaseline = 'middle'; g.fillText(t, 17, H - b / 2); }
     }, this.k);
-    if (!im || ready(im)) this.tex.set(i, c);
+    this.tex.set(i, c); // 사진이 오기 전의 빈 칸도 담아 두고, 오면 그 칸만 다시 만듦
     if (this.tex.size > 16) for (const q of this.tex.keys()) if (Math.abs(q - i) > 7) this.tex.delete(q);
     return c;
   }

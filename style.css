@@ -1,4 +1,4 @@
-@font-face{font-family:SUIT;src:url(font/suit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"EP Site";src:url(font/ep-site.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* 숫자와 쉼표, 마침표, 쌍점만 카메라 눈금 느낌의 Barlow */
 @font-face{font-family:Digits;src:url(font/barlow-500.woff2) format("woff2");font-weight:100 500;font-display:swap;unicode-range:U+2C,U+2E,U+30-3A}
 @font-face{font-family:Digits;src:url(font/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+2C,U+2E,U+30-3A}
@@ -7,14 +7,14 @@
 :root{color-scheme:light;--body:#eceeee;--ink:#17191a;--dim:#53585a;--acc:#c93805;--line:#c9cdce;--ivory:#f3f0e6;--film:#121212}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--body);color:var(--ink);font:17px/1.7 Digits,SUIT,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+body{margin:0;background:var(--body);color:var(--ink);font:17px/1.7 Digits,"EP Site","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.22;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,4.4vw,56px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:22px}
 p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:4px}
 img,canvas{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a[href^=mailto]{font-family:SUIT,sans-serif}
+a[href^=mailto]{font-family:"EP Site",sans-serif}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
 .band{padding-block:clamp(60px,8vw,112px)}
