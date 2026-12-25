@@ -3,9 +3,12 @@
   const film = new Film($('#film'), 'white', 9);
   const month = $('#month b');
   const monthDial = new Dial($('#monthDial'), {
-    name: '달 다이얼', deg: 30, wrap: true, labels: [...Array(12)].map((_, i) => i + 1 + ''), min: 0, max: MONTHS.length - 1, throw: 6, pos: 9, max_r: 320,
+    name: '달 다이얼', deg: 30, wrap: true, full: true, labels: [...Array(12)].map((_, i) => i + 1 + ''), min: 0, max: MONTHS.length - 1, throw: 6, pos: 9,
     say: p => `${MONTHS[p].y}년 ${MONTHS[p].m}월`, onMove: p => film.draw(p), onStep: p => { month.textContent = `${MONTHS[p].y}년 ${MONTHS[p].m}월`; },
   });
+  // 앞줄에 지나갈 사진이 온 뒤에(늦으면 2.5초까지만 기다림) 두 달을 넘겨 보임
+  const come = im => ready(im) || new Promise(r => im.addEventListener('load', r, { once: true }));
+  monthDial.show([1, 1], Promise.race([Promise.all([9, 10, 11, 12].map(i => come(load(MONTHS[i].pics[0])))), new Promise(r => setTimeout(r, 2500))]));
   swipe(film.el, monthDial, () => -1 / film.F, (x, y) => { const q = film.hit(x, y); if (typeof q === 'number' && q) monthDial.go(monthDial.goal + q); });
 
   // 장소: 다이얼을 오른쪽으로 돌리면 모이고, 왼쪽이면 나뉨
@@ -15,11 +18,12 @@
   const startHive = async () => {
     if (hive) return;
     const first = new Hive($('#hive')); await first.open(2); hive = first;
-    const cap = p => { const q = hive.pick && hive.info(hive.pick); spot.textContent = q ? q.name : LEVELS[p]; spotNote.textContent = q ? `사진 ${num2(q.sum)}장` : '돌리면 모이고 나뉩니다'; };
+    const cap = p => { const q = hive.pick && hive.info(hive.pick); spot.textContent = q ? q.name : LEVELS[p]; spotNote.textContent = q ? `사진 ${num2(q.sum)}장` : p ? `돌려서 확대 · ${LEVELS[p]} ↔ ${LEVELS[p - 1]}` : `돌려서 모으기 · ${LEVELS[0]} ↔ ${LEVELS[1]}`; };
     placeDial = new Dial($('#placeDial'), {
       name: '장소 묶기 다이얼', deg: 30, dir: -1, labels: LEVELS, min: 0, max: LEVELS.length - 1, throw: 1.4, pos: 2,
       say: p => LEVELS[p], onMove: p => { hive.pick = null; hive.draw(p); }, onStep: cap,
     });
+    placeDial.show([-1, 1]);
     swipe(hive.el, placeDial, () => 1 / 150, (x, y) => { const n = hive.hit(x, y); hive.pick = n === hive.pick ? null : n; hive.draw(); cap(placeDial.last); });
   };
 

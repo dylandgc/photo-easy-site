@@ -19,7 +19,7 @@
 <link rel="preload" href="images/photos/maple.webp" as="image">
 <link rel="icon" type="image/png" href="images/ep-icon.png">
 <link rel="apple-touch-icon" href="images/ep-icon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <!-- 흰 카메라 화면판. 예전에 공유한 #beta, #download 주소는 '받기' 구획으로 이어짐. 방문 분석·광고·쿠키 없음. -->
@@ -37,20 +37,20 @@
     <h1>수천 장의 사진,<br>다이얼 하나로 그때로.</h1>
     <div>
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
-      <p class="fine">무료 · 광고 없음 · 회원가입 없음 · 안드로이드 10 이상 (아이폰 미지원)</p>
+      <p class="fine">무료 · 광고 없음 · 회원가입 없음 · 안드로이드 10 이상 <span style="white-space:nowrap">(아이폰 미지원)</span></p>
     </div>
   </div>
   <div class="film"><canvas id="film" role="img" aria-label="달마다 한 장씩 사진이 이어진 필름"></canvas></div>
-  <p class="now" id="month"><b>2025년 10월</b><span>다이얼을 돌려 보세요</span></p>
-  <div class="deck" id="monthDial"></div>
+  <p class="now" id="month"><b>2025년 10월</b><span class="cue">손으로 돌려 보세요</span></p>
+  <div class="deck round" id="monthDial"><button class="turn" type="button" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button><button class="turn next" type="button" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 10 8-10 8z"/></svg></button></div>
 </section>
 
 <section class="band white place" id="app">
   <div class="wrap">
     <div class="cam">
       <div class="hive"><canvas id="hive" role="img" aria-label="장소별 사진이 육각형으로 맞물린 화면"></canvas></div>
-      <p class="now" id="spot"><b>시·도</b><span>돌리면 모이고 나뉩니다</span></p>
-      <div class="deck" id="placeDial"></div>
+      <p class="now" id="spot"><b>시·도</b><span>돌려서 확대 · 시·도 ↔ 시군구</span></p>
+      <div class="deck" id="placeDial"><button class="turn" type="button" aria-label="더 넓게 모으기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button><button class="turn next" type="button" aria-label="더 자세히 나누기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 10 8-10 8z"/></svg></button></div>
     </div>
     <div class="txt">
       <h2>어디서 찍었는지만 기억나도 됩니다</h2>
@@ -168,11 +168,11 @@
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.dgc.photoeasy">Google Play에서 받기</a>
   </div>
 </footer>
-<script src="js/tiny.js?v=4"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/dial.js?v=4"></script>
-<script src="js/film.js?v=4"></script>
-<script src="js/hive.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/tiny.js?v=5"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/dial.js?v=5"></script>
+<script src="js/film.js?v=5"></script>
+<script src="js/hive.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
